@@ -1,3 +1,7 @@
+### [Unreleased]
+
+* Keep a value that is already stored as site and post id, so Polylang Pro can copy the field to a translation, Ref: PIEN-2865
+
 ### 1.2.15: 2026-07-14
 
 * Verify the resolved field type in the AJAX query handler so a nonce and field key minted for another ACF field type cannot be replayed against it (reported by Miro Beloud), Ref: DEV-1164

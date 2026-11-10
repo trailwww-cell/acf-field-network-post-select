@@ -268,6 +268,11 @@ class sippis_acf_field_network_post_select extends acf_field { // phpcs:ignore
     if ( isset( $field['multiple'] ) && 1 === $field['multiple'] ) {
       $new_vals = [];
       foreach ( $value as $val ) {
+        if ( is_array( $val ) ) {
+          $new_vals[] = $val;
+          continue;
+        }
+
         // store site_id and post_id separately
         $exploded = explode( '|', $val );
         $new_vals[] = [
@@ -277,6 +282,11 @@ class sippis_acf_field_network_post_select extends acf_field { // phpcs:ignore
       }
 
       return $new_vals;
+    }
+
+    // Already stored as site and post id, as Polylang hands it over when it copies a translation
+    if ( is_array( $value ) ) {
+      return $value;
     }
 
     // store site_id and post_id separately
