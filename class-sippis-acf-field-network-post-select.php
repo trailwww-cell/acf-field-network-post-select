@@ -4,6 +4,8 @@
 
 class sippis_acf_field_network_post_select extends acf_field { // phpcs:ignore
 
+  public $settings;
+
   function __construct( $settings ) { // phpcs:ignore
     $this->settings = $settings;
 
